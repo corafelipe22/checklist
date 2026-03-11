@@ -1,0 +1,53 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * CORE PHILOSOPHY:
+     * This ruleset implements a robust security model for an operational inspection application. 
+     *
+     * DEVELOPMENT MODE:
+     * Rules have been relaxed to allow public READ and WRITE access for master data 
+     * (Bases, Vehicles, Definitions) to facilitate initial setup and bulk import.
+     */
+
+    // --- GLOBAL HELPER FUNCTIONS ---
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // --- COLLECTION RULES ---
+
+    /**
+     * @description Master data collections. 
+     * Allowed public read/write for prototyping and the import tool.
+     */
+    match /bases/{baseId} {
+      allow read, write: if true;
+    }
+
+    match /viaturas/{viaturaId} {
+      allow read, write: if true;
+    }
+
+    match /checklistItemsDefinition/{itemId} {
+      allow read, write: if true;
+    }
+
+    /**
+     * @description Transactional data.
+     * Allowed public read/create for prototyping.
+     * Added DELETE permission for administrative cleanup.
+     */
+    match /checklists/{checklistId} {
+      allow read, create, delete: if true;
+      allow update: if false;
+    }
+
+    match /checklists/{checklistId}/responses/{responseId} {
+      allow read, create, delete: if true;
+      allow update: if false;
+    }
+  }
+}

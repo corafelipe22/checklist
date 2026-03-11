@@ -1,0 +1,52 @@
+
+{
+  "entities": {
+    "Base": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Base",
+      "type": "object",
+      "description": "Represents an operational base or location where vehicles (viaturas) are allocated.",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" }
+      },
+      "required": ["id", "name"]
+    },
+    "Viatura": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Viatura",
+      "type": "object",
+      "description": "Represents a vehicle registered in the system, linked to a base.",
+      "properties": {
+        "id": { "type": "string" },
+        "prefix": { "type": "string" },
+        "baseId": { "type": "string" }
+      },
+      "required": ["id", "prefix", "baseId"]
+    },
+    "ChecklistItemDefinition": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "ChecklistItemDefinition",
+      "type": "object",
+      "description": "Defines an item to be checked, linked to a specific vehicle.",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "viaturaId": { "type": "string" }
+      },
+      "required": ["id", "name", "viaturaId"]
+    },
+    "Checklist": {
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "dateTime": { "type": "string", "format": "date-time" },
+        "baseId": { "type": "string" },
+        "viaturaId": { "type": "string" },
+        "team": { "type": "string" },
+        "responsible": { "type": "string" }
+      },
+      "required": ["id", "dateTime", "baseId", "viaturaId", "team", "responsible"]
+    }
+  }
+}
